@@ -1,0 +1,52 @@
+[
+  {
+    "example": "Same total, wrong lines",
+    "outcome": "defect",
+    "issues": [
+      "quantity",
+      "unit_price"
+    ],
+    "orderTotal": "$240.00",
+    "invoiceTotal": "$240.00",
+    "receivedUnits": 120,
+    "billedUnits": 240,
+    "excessUnits": 120,
+    "agreedPerCase": "$24.00",
+    "billedEquivalentPerCase": "$12.00",
+    "reason": "Check quantity and unit price against the records."
+  },
+  {
+    "example": "Quantities and prices match",
+    "outcome": "pass",
+    "issues": [],
+    "orderTotal": "$240.00",
+    "invoiceTotal": "$240.00",
+    "receivedUnits": 120,
+    "billedUnits": 120,
+    "excessUnits": 0,
+    "agreedPerCase": "$24.00",
+    "billedEquivalentPerCase": "$24.00",
+    "reason": "Within the received balance at the agreed price."
+  },
+  {
+    "example": "Missing pack size",
+    "outcome": "needs_review",
+    "issues": [],
+    "reason": "Supply a valid whole number for unitsPerCase. Do not infer a pack size."
+  },
+  {
+    "example": "Received less than ordered",
+    "outcome": "defect",
+    "issues": [
+      "quantity"
+    ],
+    "orderTotal": "$240.00",
+    "invoiceTotal": "$240.00",
+    "receivedUnits": 96,
+    "billedUnits": 120,
+    "excessUnits": 24,
+    "agreedPerCase": "$24.00",
+    "billedEquivalentPerCase": "$24.00",
+    "reason": "Check quantity against the records."
+  }
+]

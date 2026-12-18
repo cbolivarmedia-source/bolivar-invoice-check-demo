@@ -1,0 +1,38 @@
+[
+  {
+    "example": "Same total, wrong lines",
+    "orderedCases": 10,
+    "receivedCases": 10,
+    "centsPerCase": 2400,
+    "unitsPerCase": 12,
+    "billedUnits": 240,
+    "centsPerUnit": 100
+  },
+  {
+    "example": "Quantities and prices match",
+    "orderedCases": 10,
+    "receivedCases": 10,
+    "centsPerCase": 2400,
+    "unitsPerCase": 12,
+    "billedUnits": 120,
+    "centsPerUnit": 200
+  },
+  {
+    "example": "Missing pack size",
+    "orderedCases": 10,
+    "receivedCases": 10,
+    "centsPerCase": 2400,
+    "unitsPerCase": null,
+    "billedUnits": 120,
+    "centsPerUnit": 200
+  },
+  {
+    "example": "Received less than ordered",
+    "orderedCases": 10,
+    "receivedCases": 8,
+    "centsPerCase": 2400,
+    "unitsPerCase": 12,
+    "billedUnits": 120,
+    "centsPerUnit": 200
+  }
+]

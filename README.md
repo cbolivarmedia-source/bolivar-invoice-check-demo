@@ -1,0 +1,33 @@
+# Can you spot the error on a $240 invoice?
+
+The order says **10 cases × $24**. The receiving team counted **10 cases**. The invoice says **240 units × $1**. The totals agree. Would your workflow flag it?
+
+Each case holds 12 units. Only 120 units arrived at an agreed $2 each. The supplier billed twice the quantity at half the price. The two errors cancel out on the invoice total.
+
+[Compare the three records in the interactive demo](https://bolivar-invoice-check.galacticninja.chatgpt.site/?utm_source=github#demo)
+
+## Run the four examples
+
+Use a recent Node.js installation with built-in tests. From this directory run
+
+```sh
+node check.cjs
+node --test check.test.cjs
+```
+
+The sample uses no dependencies, network calls or API keys. Input lives in `examples.json`. Compare the result with `expected.json`.
+
+| Case | Expected result | Why |
+|---|---|---|
+| Same total | defect | Quantity and price disagree |
+| Matching records | pass | 120 units at $2 each |
+| Missing pack size | needs_review | The unit conversion is unknown |
+| Partial delivery | defect | The vendor billed 120 units and 96 arrived |
+
+## Scope
+
+This teaching example handles one USD product, whole cases and units, integer cents, no prior invoices and one conversion per order. It caps billable quantity at the smaller of ordered and received quantities. It allows partial billing within that balance. It uses integer multiplication for price comparison.
+
+Use only the fictional records. The example cannot approve payments, read invoices, resolve credits, manage state across runs or verify tax rules. The hosted demo offers no production API. This example has no telemetry. The web demo has separate optional measurement.
+
+[See the proposed prices and register interest](https://bolivar-invoice-check.galacticninja.chatgpt.site/?utm_source=github#pricing). No charge or follow-up email.
