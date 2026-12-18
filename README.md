@@ -34,6 +34,15 @@ Four fictional bills show $240 each. Compare PO, receipt and billed units before
 
 The four cases are single-item USD examples with no prior invoices, credits, returns or tax. No upload, live API, or credentials.
 
+## Same SKU on two purchase order lines at different prices
+
+A $300 invoice can hide a $60 overcharge on one line and a $60 undercharge on another. Compare the invoice and goods receipt by purchase order line reference (`po_line_ref`), not SKU or row order. If a reference is missing, send the SKU group to review instead of guessing.
+
+- [Four fictional JSON cases with expected results](exercise/Duplicate-SKU-Cases.json)
+- [Worked example](https://bolivar-invoice-check.galacticninja.chatgpt.site/learn/duplicate-sku?utm_source=github)
+
+These are static test cases. The single-line Node.js sample above does not run this exercise.
+
 ## Experimental n8n workflow
 
 [Download the unchanged workflow JSON](Invoice-Check-n8n.json) for the four fictional examples. Command-line import and execution passed on n8n 2.50.15. Browser editor import remains unverified. The workflow is inactive and uses no credentials or network requests. This is not an n8n marketplace listing.
