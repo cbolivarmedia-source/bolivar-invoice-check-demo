@@ -1,0 +1,271 @@
+[
+  {
+    "id": "reversed",
+    "payload": {
+      "currency": "USD",
+      "conversions": [],
+      "po": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/10",
+          "unit_price": "12"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/20",
+          "unit_price": "18"
+        }
+      ],
+      "invoice": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/20",
+          "unit_price": "18"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/10",
+          "unit_price": "12"
+        }
+      ],
+      "receipts": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/10"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/20"
+        }
+      ],
+      "prior": []
+    },
+    "expected": "pass",
+    "findings": [
+      {
+        "po_line_ref": "PO100/20",
+        "issues": [],
+        "review": []
+      },
+      {
+        "po_line_ref": "PO100/10",
+        "issues": [],
+        "review": []
+      }
+    ]
+  },
+  {
+    "id": "swapped",
+    "payload": {
+      "currency": "USD",
+      "conversions": [],
+      "po": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/10",
+          "unit_price": "12"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/20",
+          "unit_price": "18"
+        }
+      ],
+      "invoice": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/10",
+          "unit_price": "18"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/20",
+          "unit_price": "12"
+        }
+      ],
+      "receipts": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/10"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/20"
+        }
+      ],
+      "prior": []
+    },
+    "expected": "defect",
+    "findings": [
+      {
+        "po_line_ref": "PO100/10",
+        "issues": [
+          "unit_price"
+        ],
+        "review": []
+      },
+      {
+        "po_line_ref": "PO100/20",
+        "issues": [
+          "unit_price"
+        ],
+        "review": []
+      }
+    ]
+  },
+  {
+    "id": "missing",
+    "payload": {
+      "currency": "USD",
+      "conversions": [],
+      "po": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/10",
+          "unit_price": "12"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/20",
+          "unit_price": "18"
+        }
+      ],
+      "invoice": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "unit_price": "12"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/20",
+          "unit_price": "18"
+        }
+      ],
+      "receipts": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/10"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/20"
+        }
+      ],
+      "prior": []
+    },
+    "expected": "needs_review",
+    "findings": [
+      {
+        "issues": [],
+        "review": [
+          "incomplete_po_line_ref"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "short_receipt",
+    "payload": {
+      "currency": "USD",
+      "conversions": [],
+      "po": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/10",
+          "unit_price": "12"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/20",
+          "unit_price": "18"
+        }
+      ],
+      "invoice": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/10",
+          "unit_price": "12"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/20",
+          "unit_price": "18"
+        }
+      ],
+      "receipts": [
+        {
+          "sku": "BOLT7",
+          "qty": "10",
+          "unit": "ea",
+          "po_line_ref": "PO100/10"
+        },
+        {
+          "sku": "BOLT7",
+          "qty": "8",
+          "unit": "ea",
+          "po_line_ref": "PO100/20"
+        }
+      ],
+      "prior": []
+    },
+    "expected": "defect",
+    "findings": [
+      {
+        "po_line_ref": "PO100/10",
+        "issues": [],
+        "review": []
+      },
+      {
+        "po_line_ref": "PO100/20",
+        "issues": [
+          "quantity"
+        ],
+        "review": []
+      }
+    ]
+  }
+]
