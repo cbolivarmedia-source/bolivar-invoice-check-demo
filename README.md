@@ -24,6 +24,16 @@ The sample uses no dependencies, network calls or API keys. Input lives in `exam
 | Missing pack size | needs_review | The unit conversion is unknown |
 | Partial delivery | defect | The vendor billed 120 units and 96 arrived |
 
+## Free three-way invoice matching CSV exercise
+
+Four fictional bills show $240 each. Compare PO, receipt and billed units before checking the answers. A blank pack size means unknown. A match never authorizes payment.
+
+- [Practice CSV](exercise/Invoice-Practice.csv)
+- [Separate answer key CSV](exercise/Invoice-Answer-Key.csv)
+- [Worked guide and interactive demo](https://bolivar-invoice-check.galacticninja.chatgpt.site/learn/equal-total?utm_source=github#csv-exercise)
+
+The four cases are single-item USD examples with no prior invoices, credits, returns or tax. No upload, live API, or credentials.
+
 ## Experimental n8n workflow
 
 [Download the unchanged workflow JSON](Invoice-Check-n8n.json) for the four fictional examples. Command-line import and execution passed on n8n 2.50.15. Browser editor import remains unverified. The workflow is inactive and uses no credentials or network requests. This is not an n8n marketplace listing.

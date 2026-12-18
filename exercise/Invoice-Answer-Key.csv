@@ -1,0 +1,5 @@
+"invoice_id","outcome","issues","units_received","excess_units_billed","explanation"
+"INV-410","defect","quantity|unit_price","120","120","120 units arrived and 240 were billed. The agreed unit price was $2.00 and the invoice shows $1.00. 120 units were billed beyond the received balance."
+"INV-411","pass","","120","0","120 units arrived and 120 were billed. The agreed unit price was $2.00 and the invoice shows $2.00. Both the quantity and price agree."
+"INV-412","needs_review","","","","The pack size is missing. Ask for the documented units per case before comparing the quantities or prices."
+"INV-413","defect","quantity","96","24","96 units arrived and 120 were billed. The agreed unit price was $2.00 and the invoice shows $2.00. 24 units were billed beyond the received balance."
