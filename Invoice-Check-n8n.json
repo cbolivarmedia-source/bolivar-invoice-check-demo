@@ -1,0 +1,89 @@
+{
+  "name": "Compare purchase orders, receipts and invoices on four sample orders",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "bb928639-0b11-417f-b40b-8564ff5acaef",
+      "name": "Run four examples",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Four fictional rows. Whole cents, one product per order.\nreturn [\n  {\n    \"example\": \"Same total, wrong lines\",\n    \"orderedCases\": 10,\n    \"receivedCases\": 10,\n    \"centsPerCase\": 2400,\n    \"unitsPerCase\": 12,\n    \"billedUnits\": 240,\n    \"centsPerUnit\": 100\n  },\n  {\n    \"example\": \"Quantities and prices match\",\n    \"orderedCases\": 10,\n    \"receivedCases\": 10,\n    \"centsPerCase\": 2400,\n    \"unitsPerCase\": 12,\n    \"billedUnits\": 120,\n    \"centsPerUnit\": 200\n  },\n  {\n    \"example\": \"Missing pack size\",\n    \"orderedCases\": 10,\n    \"receivedCases\": 10,\n    \"centsPerCase\": 2400,\n    \"unitsPerCase\": null,\n    \"billedUnits\": 120,\n    \"centsPerUnit\": 200\n  },\n  {\n    \"example\": \"Received less than ordered\",\n    \"orderedCases\": 10,\n    \"receivedCases\": 8,\n    \"centsPerCase\": 2400,\n    \"unitsPerCase\": 12,\n    \"billedUnits\": 120,\n    \"centsPerUnit\": 200\n  }\n].map(row => ({json:row}));"
+      },
+      "id": "f4c654a2-59c1-456b-bce8-8c415b55286e",
+      "name": "Fictional records",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// One USD product per fictional order. Amounts are whole cents.\n// This small teaching example does not issue payment decisions.\nfunction check(r) {\n  const mismatch = [];\n  const fields = ['orderedCases','receivedCases','unitsPerCase','billedUnits','centsPerCase','centsPerUnit'];\n  const missing = fields.filter(f => !Number.isSafeInteger(r[f]) || r[f] < (f === 'receivedCases' ? 0 : 1) || r[f] > 1000000);\n  if (missing.length) return { example:r.example, outcome:'needs_review', issues:[],\n    reason:'Supply a valid whole number for ' + missing.join(', ') + '. Do not infer a pack size.' };\n  const received = r.receivedCases*r.unitsPerCase;\n  const available = Math.min(r.orderedCases, r.receivedCases)*r.unitsPerCase;\n  if (r.billedUnits > available) mismatch.push('quantity');\n  // Cross-multiply to avoid rounding a fractional unit price.\n  if (r.centsPerUnit*r.unitsPerCase !== r.centsPerCase) mismatch.push('unit_price');\n  const amount = cents => '$'+(cents/100).toFixed(2);\n  return {\n    example:r.example, outcome:mismatch.length ? 'defect' : 'pass', issues:mismatch,\n    orderTotal:amount(r.orderedCases*r.centsPerCase),\n    invoiceTotal:amount(r.billedUnits*r.centsPerUnit),\n    receivedUnits:received, billedUnits:r.billedUnits, excessUnits:Math.max(0,r.billedUnits-available),\n    agreedPerCase:amount(r.centsPerCase), billedEquivalentPerCase:amount(r.centsPerUnit*r.unitsPerCase),\n    reason: mismatch.length ? 'Check '+mismatch.join(' and ').replace('_',' ')+ ' against the records.' : 'Within the received balance at the agreed price.'\n  };\n}\n\nreturn $input.all().map((item,i) => ({json:check(item.json),pairedItem:{item:i}}));"
+      },
+      "id": "5408bdbd-1f9b-4d4f-82f4-486a75ab7494",
+      "name": "Compare units and prices",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## The $240 invoice puzzle\nExecute the workflow, then open **Compare units and prices**. Compare the first two items. Same invoice total, different results. The last two items illustrate missing evidence and a partial delivery. Four fictional inputs only. No network requests or credentials.\n\n[See the records side by side](https://bolivar-invoice-check.galacticninja.chatgpt.site/?utm_source=n8n#demo)",
+        "width": 720,
+        "height": 200
+      },
+      "name": "How to read the results",
+      "id": "800c19d1-1f23-4d60-a948-5054e90b7c45",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -90
+      ]
+    }
+  ],
+  "connections": {
+    "Run four examples": {
+      "main": [
+        [
+          {
+            "node": "Fictional records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fictional records": {
+      "main": [
+        [
+          {
+            "node": "Compare units and prices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

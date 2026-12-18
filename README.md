@@ -24,6 +24,10 @@ The sample uses no dependencies, network calls or API keys. Input lives in `exam
 | Missing pack size | needs_review | The unit conversion is unknown |
 | Partial delivery | defect | The vendor billed 120 units and 96 arrived |
 
+## Experimental n8n workflow
+
+[Download the unchanged workflow JSON](Invoice-Check-n8n.json) for the four fictional examples. Command-line import and execution passed on n8n 2.50.15. Browser editor import remains unverified. The workflow is inactive and uses no credentials or network requests. This is not an n8n marketplace listing.
+
 ## Scope
 
 This teaching example handles one USD product, whole cases and units, integer cents, no prior invoices and one conversion per order. It caps billable quantity at the smaller of ordered and received quantities. It allows partial billing within that balance. It uses integer multiplication for price comparison.
